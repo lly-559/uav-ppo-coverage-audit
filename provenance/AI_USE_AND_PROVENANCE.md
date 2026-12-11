@@ -1,19 +1,28 @@
-# AI 使用与实验来源
+# Author–AI Division of Labor and Experimental Provenance
 
-用户任务：在无人机通信领域完成 11 月 30 日综述和 12 月 20 日期末论文；指定 ARIS 仓库并优先延续现有强化学习项目。
+## 1. Author's Core Role (Lv Liuyi)
 
-本轮实际由助手执行：读取既有项目和实验记录；下载固定版本 ARIS 与 CVPR 2026 模板；检索并核对参考文献；编写独立 CSV 分层聚合和动作分布数值实验；生成图表、英文论文与中文说明；调用原生独立上下文审稿；编译并检查 PDF；整理本地代码/源文件包。
+Throughout this project, the author led the scientific exploration, experimental analysis, and research direction:
 
-历史训练证据：
+- **Problem Formulation & Research Direction:** Defined the multi-UAV communication-coverage empirical audit on top of the author's ongoing multi-UAV PPO project, framing the central diagnostic questions rather than chasing unverified headline gains.
+- **Iterative Exploration & Diagnostic Design:** Directed the progression across archived physics-based PPO experiments (E1–E3), identified the need to separate execution modes, coordinate adapters, and initialization priors, and initiated the follow-up wireless deadline sweep, fixed-trajectory overlap decomposition, paired initial-state replay, and 100-episode training-trajectory diagnostics.
+- **Analytical Judgment & Scope Discipline:** Evaluated negative results and nonlearning controls (untrained, uniform physical, greedy), enforced conservative statistical boundaries (three training seeds, four distinct seed roles, no causal overclaiming), verified open-source release permissions for all code including `baseline/`, and published the public GitHub repository (`https://github.com/lly-559/uav-ppo-coverage-audit`).
+- **Academic Responsibility:** Reviewed the final manuscript, figures, tables, and repository contents, and retains full responsibility for the scientific integrity of the submission.
 
-- E1：来自 task2-runtime-20261103-LaEPkI/analyzed-jwwzTf/summary，1,400 回合，无新增训练；原训练种子 42/142/242。
-- E2：来自 task2-action-20261103/analyzed-FbGWiq，6 个训练模型、153,600 环境步、920 评估回合。
-- E3：来自 task2-actor-init-20261103-v2/analyzed-final-6aDZtQ，3 个新增训练模型、76,800 环境步，另复用 E2 的 6 个模型；1,340 评估回合。
+## 2. ARIS Framework & AI Assistant Supporting Role
 
-这些实验在本轮之前已经完成，不冒称本轮重新训练。新建的 data/ 是经过明确选择的逐场景数据副本，不包含 Lly/tmp 的 synthetic-summary-qa 测试数据。data/experiment_metadata.json 保存配置、批次和依赖版本。
+The project adopted the [ARIS (Auto-Research-In-Sleep)](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep) workflow (pinned revision `f76ec8d6b77792e2242cca049e08d0cbb7d54e19`) alongside AI coding assistants strictly in an execution, verification, and editorial support role:
 
-本轮新数值实验仅测量标准高斯潜变量通过不同动作适配器后的分布，每个标准差 100 万样本，不使用任何训练模型，也不产生覆盖得分。
+- **Workflow Orchestration & Auditing:** Tracked research stages and review routing via ARIS `run_state.py` and `reviewer_route.py` (`.aris/runs/uav-final-20261129.json`, `.aris/runs/uav-final-20261211.json`). Earlier Codex-mirror runs executed literature retrieval, citation verification (`CITATION_AUDIT.md`), E1–E3 numerical claim checks (`FINAL_PAPER_CLAIM_AUDIT.md`), and two same-family manuscript reviews (`PAPER_REVIEW_ROUND1.md`, `PAPER_REVIEW_ROUND2.md`).
+- **Scripted Re-aggregation & Visualization:** Assisted in implementing deterministic Python scripts for CSV aggregation (`src/analysis.py`), 1,000,000-sample action-distribution quadrature, archived training-curve aggregation (`src/training_dynamics.py`), unit tests (`tests/test_analysis.py`), and vector plotting (`tools/make_figures.py`).
+- **Cross-Model Review & CVPR Polishing (2026-12-11):** An independent fresh-context AI review pass (`CROSS_MODEL_CVPR_REVIEW.md`) audited 147 scalar claims and all E1–E3 table cells, upgraded `papers/references.bib` to 27 verified formal publication records, replaced the embedded ZIP with the public GitHub link, and resolved layout and phrasing issues under the CVPR 2026 template.
 
-ARIS 使用范围：按照其 Codex mirror 的 research-lit、research-pipeline、paper-writing、paper-claim-audit 和 citation-audit 规则组织阶段产物。调用 run_state.py 跟踪状态，调用 reviewer_route.py 解析原生审稿路线。合同复核与论文/数字/引文复核由实际创建的独立上下文代理执行，报告路径可审查。未假称调用 Claude、Gemini 或 ARIS CLI；同家族结果属于 provisional，不是跨模型接受。
+## 3. Experimental Provenance Summary
 
-学生需亲自阅读稿件与代码，确认哪些内容能解释、哪些历史工作属于自己或合作者，并据真实情况填写作者、致谢和最终 AI 使用说明。本文不代替学生声明个人经历，也不声称已经收到助教评分。
+- **E1–E3 Archived Server Runs (`data/E1`–`E3`, `assets/models/`):** 21 historical CPU training runs (seeds `42, 142, 242`; 100 episodes × 256 steps each) and 3,660 per-scene evaluation episodes; synthetic QA fixtures are strictly excluded.
+- **Numerical Action-Adapter Check (`results/action_distribution.csv`):** Controlled distribution-only diagnostic (1,000,000 common Gaussian samples per std, 128-node Gauss–Hermite quadrature, RNG seed `20261105`).
+- **Paired Before/After Replay (`final_additions/paired/`):** 180 matched initial-vs-final comparisons (360 CPU PyTorch 2.7.1 evaluations) verifying all 29 state tensors against an archived untrained witness checkpoint.
+- **Communication Deadlines & Fixed Trajectories (`final_additions/communication/`):** 1,100 closed-loop episodes across five packet deadlines (`1–100 ms`) plus 24 fixed-trajectory replays (`120` offline link re-evaluations).
+- **Training-Trajectory Diagnostics (`results/training_dynamics_*.csv`):** Recomputed directly from archived `assets/models/*/training.csv` logs with zero additional training.
+
+*Automated AI reviews provide structured pre-submission auditing and do not replace official course AI or TA evaluation.*

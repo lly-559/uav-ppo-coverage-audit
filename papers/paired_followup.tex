@@ -1,7 +1,7 @@
 \subsection{Coverage before and after training}
 \label{sec:paired}
 \begin{figure*}[t]
-\centering\includegraphics[width=0.94\textwidth]{figures/training_dynamics.pdf}
+\centering\includegraphics[width=0.90\textwidth]{figures/training_dynamics.pdf}
 \caption{Archived 100-episode training trajectories across the four primary full-observation training conditions (seeds 42, 142 and 242). Bold curves show the three-seed mean and shaded bands span the min--max range across seeds. Left: default (low prior) and small-head (high prior) Cartesian runs move toward each other within 30 episodes and finish in the same 0.20--0.24 final-window mean ACS band (with wide seed spread for small-head), while polar mean pooling trends upward on average (rising in two of three seeds). Right: small-head Cartesian incurs an episode-1 critic value-loss spike (mean 63.2 versus 0.41 for default Cartesian) during the rapid early coverage decline.}
 \label{fig:training_dynamics}
 \end{figure*}
