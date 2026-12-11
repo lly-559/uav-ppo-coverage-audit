@@ -1,0 +1,106 @@
+{
+  "experiment": "frozen_mean_attention_communication_delay_threshold_sensitivity",
+  "created_utc": "2026-11-18T15:57:35.398241+08:00",
+  "baseline_config": {
+    "seed": 42,
+    "env": {
+      "uav_num": 6,
+      "grid_size": 10,
+      "map_size": 1000.0,
+      "max_steps": 256,
+      "max_speed": 25.0,
+      "flight_seconds": 5.0,
+      "cover_range": 250.0,
+      "comm_range": 500.0,
+      "center_fraction": 0.2,
+      "battery_joules": 3600000.0,
+      "physics_config": {
+        "channel": {
+          "height_m": 200.0,
+          "carrier_frequency_hz": 20000000.0,
+          "d0_m": 50.0,
+          "p1_m": 200.0,
+          "transmit_power_w": 0.2,
+          "noise_power_w": 1E-07,
+          "bandwidth_hz": 20000000.0,
+          "packet_bits": 100000.0,
+          "delay_threshold_seconds": 0.1
+        },
+        "energy": {
+          "hover_seconds": 25.0,
+          "control_power_w": 30.0,
+          "rotor": {
+            "profile_power_w": 79.86,
+            "induced_power_w": 88.63,
+            "tip_speed_m_s": 120.0,
+            "induced_velocity_m_s": 4.03,
+            "drag_ratio": 0.6,
+            "air_density_kg_m3": 1.225,
+            "rotor_solidity": 0.05,
+            "disc_area_m2": 0.503
+          }
+        }
+      }
+    },
+    "model": {
+      "emb_dim": 32,
+      "extractor": "attention",
+      "use_neighbors": true
+    },
+    "agent": {
+      "gamma": 0.99,
+      "gae_lambda": 0.95,
+      "clip_eps": 0.2,
+      "learning_rate": 0.0003,
+      "update_epochs": 2
+    },
+    "train": {
+      "episodes": 100
+    }
+  },
+  "thresholds_seconds": [
+    0.001,
+    0.004,
+    0.015,
+    0.03,
+    0.1
+  ],
+  "scene_seeds": [
+    11000,
+    11001,
+    11002,
+    11003,
+    11004,
+    11005,
+    11006,
+    11007,
+    11008,
+    11009
+  ],
+  "training_seeds_per_learned_group": [
+    42,
+    142,
+    242
+  ],
+  "learned_policy_seeds": [
+    20012,
+    20013,
+    20014
+  ],
+  "random_policy_seeds": [
+    20012,
+    20013,
+    20014
+  ],
+  "planned_episodes": 1100,
+  "new_training_steps": 0,
+  "device": "cpu",
+  "threads": 1,
+  "comparison": "All groups use the same scene seeds and threshold grid. The same sampling stream is reused across thresholds.",
+  "inference": "Learned-group dispersion is across three independently trained models after averaging scenes and policy streams. Random dispersion is across policy streams. Greedy dispersion is across scenes.",
+  "metric_notes": {
+    "acs": "mean over PoIs of their successful-service time fractions",
+    "fairness": "Jain fairness over PoI successful-service time fractions",
+    "failed_geometric_link_fraction": "geometrically covered UAV-PoI link slots without final successful communication, divided by all geometric link slots"
+  }
+}

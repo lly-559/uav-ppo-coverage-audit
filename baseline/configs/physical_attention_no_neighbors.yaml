@@ -1,0 +1,54 @@
+# Same environment and PPO budget as physical_attention.yaml; hide neighbor observations.
+# Physical communication, interference and energy remain active.
+seed: 42
+
+env:
+  uav_num: 6
+  grid_size: 10
+  map_size: 1000.0
+  max_steps: 256
+  max_speed: 25.0
+  flight_seconds: 5.0
+  cover_range: 250.0
+  comm_range: 500.0
+  center_fraction: 0.2
+  battery_joules: 3600000.0  # 1 kWh, converted to joules.
+  physics_config:
+    channel:
+      height_m: 200.0
+      carrier_frequency_hz: 20000000.0  # A2G 20 MHz as printed in Table I.
+      d0_m: 50.0  # Engineering assumption; paper omits LoS d0 and p1 values.
+      p1_m: 200.0  # LoS length scale in metres; unrelated to rotor drag_ratio.
+      transmit_power_w: 0.2  # 200 mW.
+      noise_power_w: 0.0000001  # Table I: 10e-8 W = 1e-7 W.
+      bandwidth_hz: 20000000.0  # Engineering assumption: 20 MHz per link.
+      packet_bits: 100000.0  # Engineering assumption: 0.1 Mbit per PoI service.
+      delay_threshold_seconds: 0.1  # 100 ms; success requires delay < threshold.
+    energy:
+      hover_seconds: 25.0
+      control_power_w: 30.0
+      rotor:
+        profile_power_w: 79.86
+        induced_power_w: 88.63
+        tip_speed_m_s: 120.0
+        induced_velocity_m_s: 4.03
+        drag_ratio: 0.6
+        air_density_kg_m3: 1.225
+        rotor_solidity: 0.05
+        disc_area_m2: 0.503
+
+model:
+  emb_dim: 32  # Teaching adaptation: 2 heads x 16, extractor output = 68.
+  extractor: attention
+  use_neighbors: false
+
+agent:
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_eps: 0.2
+  learning_rate: 0.0003
+  update_epochs: 2
+
+train:
+  episodes: 100
+  checkpoint: runs/physical-attention-no-neighbors.pt

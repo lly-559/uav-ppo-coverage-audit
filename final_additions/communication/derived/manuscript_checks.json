@@ -1,0 +1,26 @@
+{
+  "mean_sampled": {
+    "closed_failed_geometric_links_pct_15ms": 25.07192664866768,
+    "closed_acs_15ms_minus_100ms": -0.0006297732392946953,
+    "closed_acs_4ms_minus_100ms_by_model": {
+      "42": -0.15195963730414708,
+      "142": -0.13273046885927517,
+      "242": -0.15735937481125195
+    },
+    "fixed_rejected_links_with_other_service_pct_15ms": 98.68417924273732,
+    "fixed_lost_previously_served_slots_pct_15ms": 0.1627915428897578,
+    "fixed_lost_previously_served_slots_pct_4ms": 47.650799615106585
+  },
+  "attention_sampled": {
+    "closed_failed_geometric_links_pct_15ms": 30.90017654974192,
+    "closed_acs_15ms_minus_100ms": 4.861073361500656e-05,
+    "closed_acs_4ms_minus_100ms_by_model": {
+      "42": -0.11402343586087227,
+      "142": -0.12917838394641876,
+      "242": -0.13092838774124782
+    },
+    "fixed_rejected_links_with_other_service_pct_15ms": 96.52954994616584,
+    "fixed_lost_previously_served_slots_pct_15ms": 0.5202003787572388,
+    "fixed_lost_previously_served_slots_pct_4ms": 50.14393397023543
+  }
+}

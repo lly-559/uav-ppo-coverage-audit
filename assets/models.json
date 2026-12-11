@@ -1,0 +1,237 @@
+{
+  "schema_version": 1,
+  "model_count": 21,
+  "models": [
+    {
+      "group": "mean",
+      "training_seed": 42,
+      "phase": "core",
+      "checkpoint": "assets/models/mean-seed42/model.pt",
+      "checkpoint_sha256": "ac169b657d4257825188e12c6c1e84f10553fc4d9cfa3cd7884cb3b35b33af80",
+      "training_metadata": "assets/models/mean-seed42/training.json",
+      "training_metadata_sha256": "1e22ac2879db2884de842f3ac6cba6b79a7ec5b50b6b56f6c025efacd595d50b",
+      "training_curve": "assets/models/mean-seed42/training.csv",
+      "training_curve_sha256": "1b7ca8497da98ec51ee71bc121eb0fd57f4f288a69fcce3d31cca84ea0a26ba7"
+    },
+    {
+      "group": "mean",
+      "training_seed": 142,
+      "phase": "core",
+      "checkpoint": "assets/models/mean-seed142/model.pt",
+      "checkpoint_sha256": "72464be5aaff7c1260d9cafc2720f8ce5adf6c95f53767c6fe86889f517e5844",
+      "training_metadata": "assets/models/mean-seed142/training.json",
+      "training_metadata_sha256": "a0a3421768ad92a26bfbbc6e0abd934d1e9f4e416bb73173e06bdd1749d527fc",
+      "training_curve": "assets/models/mean-seed142/training.csv",
+      "training_curve_sha256": "8c00f5408d8facb834a6faad4d744925849aaeaa7d5ba4183dc18fbc934cdc61"
+    },
+    {
+      "group": "mean",
+      "training_seed": 242,
+      "phase": "core",
+      "checkpoint": "assets/models/mean-seed242/model.pt",
+      "checkpoint_sha256": "dead4c76374293f25c128d89ed8bda2cfce3c1ae0799e829620d8ef97cecad5b",
+      "training_metadata": "assets/models/mean-seed242/training.json",
+      "training_metadata_sha256": "2dcc06ba268b00465e63de1b4d28464a77ead4eaae18eaade562bed7bc4820fa",
+      "training_curve": "assets/models/mean-seed242/training.csv",
+      "training_curve_sha256": "203207cf4b4687bec5a8e1da9e6d358aff95104d6d33c61ca5d41550b0f61afb"
+    },
+    {
+      "group": "attention",
+      "training_seed": 42,
+      "phase": "core",
+      "checkpoint": "assets/models/attention-seed42/model.pt",
+      "checkpoint_sha256": "32f9958fb27dc437a0cd61a896eed25f44ec6ce9865b3cee01d609d64284b4f3",
+      "training_metadata": "assets/models/attention-seed42/training.json",
+      "training_metadata_sha256": "610d0d17ba5f0820341d968785f27b38284bec9574db081f660d146b8efec7ae",
+      "training_curve": "assets/models/attention-seed42/training.csv",
+      "training_curve_sha256": "9c8ef59e5c0db3bba7e972e2188db7fa37c512a46fb1c58ac12a17a5009b17c3"
+    },
+    {
+      "group": "attention",
+      "training_seed": 142,
+      "phase": "core",
+      "checkpoint": "assets/models/attention-seed142/model.pt",
+      "checkpoint_sha256": "9e84961b27f3f5427f14f0add41ddbbd1f98e8c57ed65efc63117e29247d14a3",
+      "training_metadata": "assets/models/attention-seed142/training.json",
+      "training_metadata_sha256": "0e8f8bdbabd8c048f811cf5d69d2a797208a47a3a972d8b2f636daeb1ec29b71",
+      "training_curve": "assets/models/attention-seed142/training.csv",
+      "training_curve_sha256": "65cdef279fde113da67c2ae56d0fa7ef6a49173a14c6c80e578e1309be2ef912"
+    },
+    {
+      "group": "attention",
+      "training_seed": 242,
+      "phase": "core",
+      "checkpoint": "assets/models/attention-seed242/model.pt",
+      "checkpoint_sha256": "54042b5b804d1b17ad309d94fb215decd67bd69326e2669d1e1a217b2589e250",
+      "training_metadata": "assets/models/attention-seed242/training.json",
+      "training_metadata_sha256": "b4ee72edcfcb7ef2679d7b763e4913145a9966f561af1e12f57fe4339c5ff1c4",
+      "training_curve": "assets/models/attention-seed242/training.csv",
+      "training_curve_sha256": "5ce3e93fcb0aed09e2ca4074b640c35bd3b07008c6c816f2850a27bca8326fca"
+    },
+    {
+      "group": "mean_no_neighbors",
+      "training_seed": 42,
+      "phase": "core",
+      "checkpoint": "assets/models/mean_no_neighbors-seed42/model.pt",
+      "checkpoint_sha256": "f4e2300c65fb5dac4a979e52af27ec6587a958675714486c422116e1a81e30c9",
+      "training_metadata": "assets/models/mean_no_neighbors-seed42/training.json",
+      "training_metadata_sha256": "0c86686a11ea2d1de35816573f1b37b5b6f5b920febe7a71daeeffe28be50549",
+      "training_curve": "assets/models/mean_no_neighbors-seed42/training.csv",
+      "training_curve_sha256": "7d231899770b05e11202fbfd7162ce2473db827522a1191fa020fd776033e82e"
+    },
+    {
+      "group": "mean_no_neighbors",
+      "training_seed": 142,
+      "phase": "core",
+      "checkpoint": "assets/models/mean_no_neighbors-seed142/model.pt",
+      "checkpoint_sha256": "5bae8916f54620321db122f3be191663370c8a068056755dbe9dc8da0705de03",
+      "training_metadata": "assets/models/mean_no_neighbors-seed142/training.json",
+      "training_metadata_sha256": "c4489381c75a2f69f269c074c3711f3537e10e7bb54366e4afd6aa36e4f77b96",
+      "training_curve": "assets/models/mean_no_neighbors-seed142/training.csv",
+      "training_curve_sha256": "a8a5bb82e457558bed80e16cf460588786370e44c8a25b96fb57afa95be1b477"
+    },
+    {
+      "group": "mean_no_neighbors",
+      "training_seed": 242,
+      "phase": "core",
+      "checkpoint": "assets/models/mean_no_neighbors-seed242/model.pt",
+      "checkpoint_sha256": "4fc1e68c9eb079734c17f56d8c797495c3f59b4d94911292ee6802f8864d786b",
+      "training_metadata": "assets/models/mean_no_neighbors-seed242/training.json",
+      "training_metadata_sha256": "25c0fdefff0cac908d18f96ab12c6820faffb6dd2669d9e7a57a3a79f0d6ed64",
+      "training_curve": "assets/models/mean_no_neighbors-seed242/training.csv",
+      "training_curve_sha256": "4b82f92d50f2def4ebd604a5802980d1a60ef9dbe5261093db61c9468a59bd26"
+    },
+    {
+      "group": "attention_no_neighbors",
+      "training_seed": 42,
+      "phase": "core",
+      "checkpoint": "assets/models/attention_no_neighbors-seed42/model.pt",
+      "checkpoint_sha256": "a74f018d72cd580c61b84ad09243107d89a86d79b188cd788d525938dc2ff79b",
+      "training_metadata": "assets/models/attention_no_neighbors-seed42/training.json",
+      "training_metadata_sha256": "5d155412bf086abfedd53880aab55bce381e29242961d08ac857ad45ae4af59c",
+      "training_curve": "assets/models/attention_no_neighbors-seed42/training.csv",
+      "training_curve_sha256": "8ba8a7619fc79883cd78690580f867655bf523fbb13e1f2f9d4d4ccff99c9b6e"
+    },
+    {
+      "group": "attention_no_neighbors",
+      "training_seed": 142,
+      "phase": "core",
+      "checkpoint": "assets/models/attention_no_neighbors-seed142/model.pt",
+      "checkpoint_sha256": "41092d14faf455738a0905944768cce2608bb8bf47b0e0812489515576dd27a8",
+      "training_metadata": "assets/models/attention_no_neighbors-seed142/training.json",
+      "training_metadata_sha256": "7bf60630f89c7bc60b3f213d8da0032bbd82c1ff935dcc343d4c25635f4b1895",
+      "training_curve": "assets/models/attention_no_neighbors-seed142/training.csv",
+      "training_curve_sha256": "fd2ced4c59997f46f2fe78d3b8f86ddf549c8c280139689d86060c95661d2add"
+    },
+    {
+      "group": "attention_no_neighbors",
+      "training_seed": 242,
+      "phase": "core",
+      "checkpoint": "assets/models/attention_no_neighbors-seed242/model.pt",
+      "checkpoint_sha256": "cf38720c3f3c205133811fad498b006c60cdcb8ee1967260856375fe132ca14f",
+      "training_metadata": "assets/models/attention_no_neighbors-seed242/training.json",
+      "training_metadata_sha256": "0190defa5e0c4c25c34586df6ef4232c112634d3328fd3225ee5e7d1b2454028",
+      "training_curve": "assets/models/attention_no_neighbors-seed242/training.csv",
+      "training_curve_sha256": "fddc420b0fca69706f340ee056d3aafbdccecc29865feb5b7d2b0f6b1600da82"
+    },
+    {
+      "group": "polar",
+      "training_seed": 42,
+      "phase": "action",
+      "checkpoint": "assets/models/polar-seed42/model.pt",
+      "checkpoint_sha256": "e10afa1087f8d2ea0284ec61f9a76041d3284d7cf2a61c823c377d6caf0408ac",
+      "training_metadata": "assets/models/polar-seed42/training.json",
+      "training_metadata_sha256": "7a5f9a3875a3f4b24b0a88e7f9230f4751ef1e9d4f372df7ce28b8d7ba55fbef",
+      "training_curve": "assets/models/polar-seed42/training.csv",
+      "training_curve_sha256": "578b30a4bfd89f39d5ac7d48e06397ac86caaee42940813e1930c3c12e4bb288"
+    },
+    {
+      "group": "polar",
+      "training_seed": 142,
+      "phase": "action",
+      "checkpoint": "assets/models/polar-seed142/model.pt",
+      "checkpoint_sha256": "82b0a9631f9d2bd9d58e5ea679774b4c294dd5911bf64f352db3b03330ed325b",
+      "training_metadata": "assets/models/polar-seed142/training.json",
+      "training_metadata_sha256": "1aa1fe453e0b830ff9bfdc7f6ffdc7545c8423906a06ee26a615203ed1f614a6",
+      "training_curve": "assets/models/polar-seed142/training.csv",
+      "training_curve_sha256": "a4693bc92fd4f0c33041f9427a9ec87cecdbdb052956f2d5e7ab1b26a1bc716c"
+    },
+    {
+      "group": "polar",
+      "training_seed": 242,
+      "phase": "action",
+      "checkpoint": "assets/models/polar-seed242/model.pt",
+      "checkpoint_sha256": "6216c2ccb9d431d1398ea5927e282d6386cff155b001de335cd9dd6425af6256",
+      "training_metadata": "assets/models/polar-seed242/training.json",
+      "training_metadata_sha256": "61f4914af5ac4740fa50bda9cd999e0132f601bef13580abc490748b8330fbb0",
+      "training_curve": "assets/models/polar-seed242/training.csv",
+      "training_curve_sha256": "b7e15534e58cf8b3d4e71357de9d875fe853586c29e002189a5abb321af3cf39"
+    },
+    {
+      "group": "cartesian",
+      "training_seed": 42,
+      "phase": "action",
+      "checkpoint": "assets/models/cartesian-seed42/model.pt",
+      "checkpoint_sha256": "151f6b54569951eea8e8dab5be190f8bf608ed698a232f97533d37c6b651771c",
+      "training_metadata": "assets/models/cartesian-seed42/training.json",
+      "training_metadata_sha256": "1433ca8942358a377d3a667cf0368288b32a64b9db6e651b9e532168c5f3f79e",
+      "training_curve": "assets/models/cartesian-seed42/training.csv",
+      "training_curve_sha256": "079ef4493c0e30554fd7bc107efc3d37e87a7d622b62ea5876c02fff775f4a37"
+    },
+    {
+      "group": "cartesian",
+      "training_seed": 142,
+      "phase": "action",
+      "checkpoint": "assets/models/cartesian-seed142/model.pt",
+      "checkpoint_sha256": "69730843024bdfc62ee2cf5c2bb3b353ebfedd78915e13a902f1525183b61577",
+      "training_metadata": "assets/models/cartesian-seed142/training.json",
+      "training_metadata_sha256": "55f1eb5cb2fc783084311633fde2337af1d9421af0f7400c842b4937889d2e37",
+      "training_curve": "assets/models/cartesian-seed142/training.csv",
+      "training_curve_sha256": "98d83a8c5d70e856e9461489885906dcf840cc07220c9baea82631042d0462f1"
+    },
+    {
+      "group": "cartesian",
+      "training_seed": 242,
+      "phase": "action",
+      "checkpoint": "assets/models/cartesian-seed242/model.pt",
+      "checkpoint_sha256": "f9e0e7ad4312a2441f1f558259dba87fe6f6a26d2afb220280d8817929630a87",
+      "training_metadata": "assets/models/cartesian-seed242/training.json",
+      "training_metadata_sha256": "daf61bdef61130fea380e13cd50a24592fa97aa3504f5a70e082fe34eaeb3ab3",
+      "training_curve": "assets/models/cartesian-seed242/training.csv",
+      "training_curve_sha256": "f6031e0fd99bafb12e27e1aa1f63f343ac55e3d2949167d1545716af4224f36b"
+    },
+    {
+      "group": "cartesian_small_head",
+      "training_seed": 42,
+      "phase": "initialization",
+      "checkpoint": "assets/models/cartesian_small_head-seed42/model.pt",
+      "checkpoint_sha256": "66cfe68c740d1c96b90133cb6941383d446418b11c216647902016a1337e7993",
+      "training_metadata": "assets/models/cartesian_small_head-seed42/training.json",
+      "training_metadata_sha256": "d0d297f35a9146005d99150b3f315900655a2d9bfffdde1ef9992816e872a2d8",
+      "training_curve": "assets/models/cartesian_small_head-seed42/training.csv",
+      "training_curve_sha256": "99cb2098fb6f3e510639d5f3b18204d4a59a2213e5319a0f8adf4284638e2e70"
+    },
+    {
+      "group": "cartesian_small_head",
+      "training_seed": 142,
+      "phase": "initialization",
+      "checkpoint": "assets/models/cartesian_small_head-seed142/model.pt",
+      "checkpoint_sha256": "b837d5d677db6cf431c8193093f1904369b3836c7dca68e7ae91253d929f37fb",
+      "training_metadata": "assets/models/cartesian_small_head-seed142/training.json",
+      "training_metadata_sha256": "e7b3760c5a39a9d2b1970f03971fd61e8950ef812319a1b0e39e71a59dde42f3",
+      "training_curve": "assets/models/cartesian_small_head-seed142/training.csv",
+      "training_curve_sha256": "48a07e626151c6f4fbf3f4dd1d6f4b323b4b18bb17ecf7d0b32330a0b74d5177"
+    },
+    {
+      "group": "cartesian_small_head",
+      "training_seed": 242,
+      "phase": "initialization",
+      "checkpoint": "assets/models/cartesian_small_head-seed242/model.pt",
+      "checkpoint_sha256": "a495496fc5178ebc989a96a86c65ccef3bb91b22a01f7f59eec3aaad02c4667e",
+      "training_metadata": "assets/models/cartesian_small_head-seed242/training.json",
+      "training_metadata_sha256": "55528dd3971b894effefd55612eee48f885d231d491ad81145ea53de6af6fbc7",
+      "training_curve": "assets/models/cartesian_small_head-seed242/training.csv",
+      "training_curve_sha256": "705daba38b8ae2e7d4851403f85c6225dcdeac1c161aa6602d1d273be3b87e73"
+    }
+  ]
+}

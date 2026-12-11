@@ -1,0 +1,91 @@
+{
+  "run_id": "uav-course-20261105",
+  "executor_model": "codex",
+  "executor_family": "openai",
+  "policy": {
+    "provisional_advances": true
+  },
+  "created": "2026-11-05T07:48:40Z",
+  "updated": "2026-11-05T08:43:35Z",
+  "gates": {},
+  "phases": [
+    {
+      "phase": "literature",
+      "status": "provisional",
+      "artifact": "research/SEARCH_LOG.md",
+      "verdict_id": "research/CITATION_AUDIT.json",
+      "reviewer": "gpt-6-astra",
+      "reviewer_family": "openai",
+      "review_independence": "same-family",
+      "acceptance_status": "provisional",
+      "executor_model": "codex",
+      "executor_family": "openai",
+      "updated": "2026-11-05T08:42:59Z"
+    },
+    {
+      "phase": "experiment-analysis",
+      "status": "accepted",
+      "artifact": "results/verification.json",
+      "verdict_id": "results/verification.json",
+      "reviewer": "deterministic:src.analysis",
+      "reviewer_family": "deterministic",
+      "review_independence": "deterministic",
+      "acceptance_status": "accepted",
+      "executor_model": "codex",
+      "executor_family": "openai",
+      "updated": "2026-11-05T08:43:35Z"
+    },
+    {
+      "phase": "contract",
+      "status": "provisional",
+      "artifact": "research/CONTRACT_REVIEW.md",
+      "verdict_id": "research/CONTRACT_REVIEW.md",
+      "reviewer": "gpt-6-astra",
+      "reviewer_family": "openai",
+      "review_independence": "same-family",
+      "acceptance_status": "provisional",
+      "executor_model": "codex",
+      "executor_family": "openai",
+      "updated": "2026-11-05T08:42:59Z"
+    },
+    {
+      "phase": "paper-writing",
+      "status": "provisional",
+      "artifact": "output/pdf/research.pdf",
+      "verdict_id": "research/PAPER_REVIEW_ROUND2.md",
+      "reviewer": "gpt-6-astra",
+      "reviewer_family": "openai",
+      "review_independence": "same-family",
+      "acceptance_status": "provisional",
+      "executor_model": "codex",
+      "executor_family": "openai",
+      "updated": "2026-11-05T08:42:59Z"
+    },
+    {
+      "phase": "review",
+      "status": "provisional",
+      "artifact": "research/FINAL_PAPER_CLAIM_AUDIT.md",
+      "verdict_id": "research/FINAL_PAPER_CLAIM_AUDIT.json",
+      "reviewer": "gpt-6-astra",
+      "reviewer_family": "openai",
+      "review_independence": "same-family",
+      "acceptance_status": "provisional",
+      "executor_model": "codex",
+      "executor_family": "openai",
+      "updated": "2026-11-05T08:42:59Z"
+    },
+    {
+      "phase": "delivery",
+      "status": "accepted",
+      "artifact": "results/delivery_verification.json",
+      "verdict_id": "results/delivery_verification.json",
+      "reviewer": "deterministic:tools/verify_delivery.py",
+      "reviewer_family": "deterministic",
+      "review_independence": "deterministic",
+      "acceptance_status": "accepted",
+      "executor_model": "codex",
+      "executor_family": "openai",
+      "updated": "2026-11-05T08:43:35Z"
+    }
+  ]
+}

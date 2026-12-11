@@ -1,0 +1,43 @@
+{
+  "kind": "threshold_calibration_from_historical_trajectories",
+  "scene_count": 20,
+  "candidate_link_samples": 474279,
+  "trajectory_files": [
+    "trajectory_seed_10010.npz",
+    "trajectory_seed_10011.npz",
+    "trajectory_seed_10012.npz",
+    "trajectory_seed_10013.npz",
+    "trajectory_seed_10014.npz",
+    "trajectory_seed_10015.npz",
+    "trajectory_seed_10016.npz",
+    "trajectory_seed_10017.npz",
+    "trajectory_seed_10018.npz",
+    "trajectory_seed_10019.npz",
+    "trajectory_seed_10020.npz",
+    "trajectory_seed_10021.npz",
+    "trajectory_seed_10022.npz",
+    "trajectory_seed_10023.npz",
+    "trajectory_seed_10024.npz",
+    "trajectory_seed_10025.npz",
+    "trajectory_seed_10026.npz",
+    "trajectory_seed_10027.npz",
+    "trajectory_seed_10028.npz",
+    "trajectory_seed_10029.npz"
+  ],
+  "percentiles_ms": {
+    "10": 1.120865495537564,
+    "50": 4.140202117279547,
+    "90": 14.451127623189214,
+    "99": 29.108210904325574
+  },
+  "baseline_threshold_ms": 100.0,
+  "baseline_candidate_link_pass_fraction": 1.0,
+  "selected_thresholds_seconds": [
+    0.001120865495537564,
+    0.004140202117279547,
+    0.014451127623189213,
+    0.029108210904325575,
+    0.1
+  ],
+  "note": "Link quantiles set experimental operating points. They are not independent statistical replicates."
+}

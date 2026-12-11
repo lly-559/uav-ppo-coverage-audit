@@ -1,0 +1,13 @@
+kind,group,action_mode,replicate_axis,replicate_count,std_ddof,dispersion_scope,training_seed_count,initialization_seed_count,policy_repeat_count,evaluation_scene_count_per_policy,acs_mean,acs_std,fairness_mean,fairness_std
+trained,mean,deterministic,training_seed,3,1,independent training models after averaging scenes and policy repeats,3,0,0,20,0.07488802083333335,0.024312007817350694,0.1454984844485534,0.0788990609555666
+trained,mean,sampled,training_seed,3,1,independent training models after averaging scenes and policy repeats,3,0,3,20,0.3099741753472222,0.022459108322382477,0.44816644683822476,0.025481555142238054
+trained,attention,deterministic,training_seed,3,1,independent training models after averaging scenes and policy repeats,3,0,0,20,0.07785026041666666,0.048978419488713454,0.11230008300673844,0.08545165175938192
+trained,attention,sampled,training_seed,3,1,independent training models after averaging scenes and policy repeats,3,0,3,20,0.24421744791666666,0.005936775243595501,0.3645836295825469,0.02876367502793453
+trained,mean_no_neighbors,deterministic,training_seed,3,1,independent training models after averaging scenes and policy repeats,3,0,0,20,0.05419401041666666,0.00470772829922662,0.07467423443755834,0.012038771256735957
+trained,mean_no_neighbors,sampled,training_seed,3,1,independent training models after averaging scenes and policy repeats,3,0,3,20,0.28540321180555556,0.0403463738450577,0.4057539394150713,0.05756115421707432
+trained,attention_no_neighbors,deterministic,training_seed,3,1,independent training models after averaging scenes and policy repeats,3,0,0,20,0.058737630208333336,0.012337234412790254,0.12077933425577116,0.09167361671431619
+trained,attention_no_neighbors,sampled,training_seed,3,1,independent training models after averaging scenes and policy repeats,3,0,3,20,0.24393250868055558,0.01948365104132719,0.3708341356643321,0.011123724004441634
+greedy,greedy,deterministic_rule,scene_seed,20,1,evaluation scenes for one deterministic rule; no training,0,0,0,20,0.20501757812499996,0.03191918547176399,0.9531241204630222,0.006781212188119574
+untrained,mean,sampled,initialization_seed,3,1,untrained initialization models after averaging scenes and policy repeats; no training,0,3,3,20,0.24185221354166667,0.1184072783057383,0.35096349834057033,0.15812436672771032
+untrained,attention,sampled,initialization_seed,3,1,untrained initialization models after averaging scenes and policy repeats; no training,0,3,3,20,0.23207703993055553,0.03268877835702032,0.360168643579007,0.06624604069896746
+uniform_random,uniform_random,uniform_random,policy_seed,3,1,uniform random policy repeats after averaging scenes; no training,0,0,3,20,0.6095384114583333,0.003091665676833104,0.8971628366612205,0.002615074343929191

@@ -1,0 +1,111 @@
+{
+  "new_evaluation_episodes": 360,
+  "training_episodes_replayed_for_audit": 3,
+  "new_training_updates": 0,
+  "source_final_replay": {
+    "acs": {
+      "max_absolute_error": 1.4305114759416426e-08,
+      "mean_absolute_error": 4.700488509843146e-09,
+      "exact_matches": 7,
+      "checked": 180
+    },
+    "fairness": {
+      "max_absolute_error": 0.0,
+      "mean_absolute_error": 0.0,
+      "exact_matches": 180,
+      "checked": 180
+    }
+  },
+  "by_training_seed": [
+    {
+      "training_seed": 42,
+      "final_checkpoint_sha256": "66cfe68c740d1c96b90133cb6941383d446418b11c216647902016a1337e7993",
+      "witness_sha256": "c59224f85bb95e2f50d665b945605cb42231c42ccd81e2cfb7d0bb0fee60a06a",
+      "matching_witness_tensors": 29,
+      "training_episode_one_replay": {
+        "acs": {
+          "local": 0.6084374785423279,
+          "archive": 0.6084374785423279
+        },
+        "fairness": {
+          "local": 0.8712062568676879,
+          "archive": 0.8712062568676879
+        },
+        "reward_sum": {
+          "local": 128.5192140415311,
+          "archive": 128.5192140415311
+        }
+      },
+      "runtime": {
+        "python": "3.10.18",
+        "torch": "2.7.1+cu126",
+        "numpy": "1.26.4",
+        "gymnasium": "0.29.1",
+        "yaml": "6.0.2",
+        "torch_threads": 1,
+        "platform": "Linux",
+        "device": "cpu"
+      }
+    },
+    {
+      "training_seed": 142,
+      "final_checkpoint_sha256": "b837d5d677db6cf431c8193093f1904369b3836c7dca68e7ae91253d929f37fb",
+      "witness_sha256": "c59224f85bb95e2f50d665b945605cb42231c42ccd81e2cfb7d0bb0fee60a06a",
+      "matching_witness_tensors": 29,
+      "training_episode_one_replay": {
+        "acs": {
+          "local": 0.6196093559265137,
+          "archive": 0.6196093559265137
+        },
+        "fairness": {
+          "local": 0.9453415963304959,
+          "archive": 0.9453415963304959
+        },
+        "reward_sum": {
+          "local": 127.29476042091846,
+          "archive": 127.29476042091846
+        }
+      },
+      "runtime": {
+        "python": "3.10.18",
+        "torch": "2.7.1+cu126",
+        "numpy": "1.26.4",
+        "gymnasium": "0.29.1",
+        "yaml": "6.0.2",
+        "torch_threads": 1,
+        "platform": "Linux",
+        "device": "cpu"
+      }
+    },
+    {
+      "training_seed": 242,
+      "final_checkpoint_sha256": "a495496fc5178ebc989a96a86c65ccef3bb91b22a01f7f59eec3aaad02c4667e",
+      "witness_sha256": "c59224f85bb95e2f50d665b945605cb42231c42ccd81e2cfb7d0bb0fee60a06a",
+      "matching_witness_tensors": 29,
+      "training_episode_one_replay": {
+        "acs": {
+          "local": 0.625781238079071,
+          "archive": 0.625781238079071
+        },
+        "fairness": {
+          "local": 0.8745447358377406,
+          "archive": 0.8745447358377406
+        },
+        "reward_sum": {
+          "local": 117.33106346428394,
+          "archive": 117.33106346428394
+        }
+      },
+      "runtime": {
+        "python": "3.10.18",
+        "torch": "2.7.1+cu126",
+        "numpy": "1.26.4",
+        "gymnasium": "0.29.1",
+        "yaml": "6.0.2",
+        "torch_threads": 1,
+        "platform": "Linux",
+        "device": "cpu"
+      }
+    }
+  ]
+}

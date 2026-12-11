@@ -1,0 +1,48 @@
+seed: 242
+env:
+  uav_num: 6
+  grid_size: 10
+  map_size: 1000.0
+  max_steps: 256
+  max_speed: 25.0
+  flight_seconds: 5.0
+  cover_range: 250.0
+  comm_range: 500.0
+  center_fraction: 0.2
+  battery_joules: 3600000.0
+  physics_config:
+    channel:
+      height_m: 200.0
+      carrier_frequency_hz: 20000000.0
+      d0_m: 50.0
+      p1_m: 200.0
+      transmit_power_w: 0.2
+      noise_power_w: 1.0e-07
+      bandwidth_hz: 20000000.0
+      packet_bits: 100000.0
+      delay_threshold_seconds: 0.1
+    energy:
+      hover_seconds: 25.0
+      control_power_w: 30.0
+      rotor:
+        profile_power_w: 79.86
+        induced_power_w: 88.63
+        tip_speed_m_s: 120.0
+        induced_velocity_m_s: 4.03
+        drag_ratio: 0.6
+        air_density_kg_m3: 1.225
+        rotor_solidity: 0.05
+        disc_area_m2: 0.503
+model:
+  emb_dim: 32
+  extractor: mean
+  use_neighbors: true
+agent:
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_eps: 0.2
+  learning_rate: 0.0003
+  update_epochs: 2
+train:
+  episodes: 100
+  checkpoint: /home/uav4090/Lly/formal-mean-seed242-1c23235-O87F43/train/model.pt

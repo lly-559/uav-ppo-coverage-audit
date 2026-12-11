@@ -1,0 +1,30 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[pagenumbers]{cvpr}
+\usepackage{times}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{placeins}
+\usepackage{balance}
+\usepackage{xcolor}
+\definecolor{cvprblue}{rgb}{0.21,0.49,0.74}
+\usepackage[breaklinks,colorlinks,allcolors=cvprblue]{hyperref}
+\def\confName{CVPR}
+\def\confYear{2026}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\coderepo}{\url{https://github.com/lly-559/uav-ppo-coverage-audit}}
+\newcommand{\codearchive}{\href{https://github.com/lly-559/uav-ppo-coverage-audit}{released GitHub repository}}
+
+\let\oldthebibliography\thebibliography
+\renewcommand\thebibliography[1]{%
+  \oldthebibliography{#1}%
+  \setlength{\itemsep}{1.2pt plus 0.4pt minus 0.2pt}%
+  \setlength{\parskip}{0pt}%
+}
+
+\hypersetup{pdftitle={Before Attributing Gains to Attention: An Empirical Audit of Multi-UAV PPO Coverage},pdfauthor={Lv Liuyi},pdfsubject={Multi-UAV coverage, PPO evaluation, training dynamics, and communication deadlines}}

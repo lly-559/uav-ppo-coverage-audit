@@ -1,0 +1,24 @@
+\subsection{When do failed links reduce coverage?}
+\label{sec:comm_deadline}
+We tested five packet deadlines on ten fresh start configurations from the same map. Each deadline used the same six frozen E1 checkpoints (three per encoder), three action-sampling seeds, and the random and greedy controls. The 1,100 closed-loop episodes allow later actions to respond to changes in service history. At 15\,ms, mean pooling and attention lost 25.1\% and 30.9\% of geometrically eligible link opportunities, respectively. Their ACS remained within 0.001 of its 100\,ms value. At 4\,ms ACS fell for every trained model (Table~\ref{tab:comm_deadline}).
+
+\begin{table}[t]
+\centering
+\caption{Closed-loop ACS by packet deadline. Learned scores average ten starts and three action streams per checkpoint, then three checkpoints. Random averages three streams across the same starts. Greedy averages the ten starts.}
+\label{tab:comm_deadline}
+\small
+\setlength{\tabcolsep}{3.7pt}
+\begin{tabular}{rrrrr}
+\toprule
+ms & Mean pooling & Attention & Random & Greedy \\
+\midrule
+1 & 0.013 & 0.010 & 0.058 & 0.000 \\
+4 & 0.160 & 0.122 & 0.465 & 0.037 \\
+15 & 0.307 & 0.247 & 0.616 & 0.067 \\
+30 & 0.307 & 0.247 & 0.616 & 0.219 \\
+100 & 0.307 & 0.247 & 0.616 & 0.219 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+To isolate the immediate link loss, we replayed 24 baseline trajectories at 100\,ms on three of those starts and one sampling stream. We kept the paths fixed and reapplied the five deadlines to their recorded links (120 offline conditions). At 15\,ms, 98.7\% of rejected mean-pooling links and 96.5\% of rejected attention links reached a point still served by another UAV in that slot. Only 0.16\% and 0.52\% of previously served point--time slots lost service. At 4\,ms these losses reached 47.7\% and 50.1\%. Overlapping service explains why moderate link rejection can coexist with stable coverage on these paths.

@@ -1,0 +1,192 @@
+\input{common}
+\title{Before Attributing Gains to Attention:\\An Empirical Audit of Multi-UAV PPO Coverage}
+\author{Lv Liuyi\\School of Artificial Intelligence\\Beijing University of Posts and Telecommunications}
+\begin{document}
+\raggedbottom
+\maketitle
+\begin{abstract}
+Multi-UAV coverage experiments often attribute differences in service to the policy encoder, although the same weights can generate very different trajectories under different action rules. We study a six-UAV simulation with shared-parameter proximal policy optimization (PPO). The archive contains 3,660 evaluation episodes. In the first batch, switching the same three mean-pooling checkpoints from latent-mean to sampled execution raises the group mean of the average coverage score (ACS) from 0.0749 to 0.3100 on 20 matched start configurations. Changing to Cartesian commands gives no consistent improvement. Scaling the initial actor head changes trained ACS from 0.2147 to 0.2166, with a gain for one of three training seeds. \input{paired_abstract}\unskip{} Archived 100-episode training curves show that the high-prior small-head and low-prior default Cartesian runs move toward each other within 30 episodes and finish in the same 0.20--0.24 final-window mean ACS band, while small-head runs incur a large initial critic value-loss spike (mean 63.2 versus 0.41 for default Cartesian). A further 1,100 closed-loop episodes vary the service deadline. At 15\,ms, 30.9\% of geometrically eligible links fail for attention policies, yet ACS remains near its 100\,ms value. Fixed trajectories show how overlapping footprints preserve service when individual links fail. The conclusions apply to the tested map and training budget. Code, checkpoints, per-scene records and workflow logs are available at \coderepo.
+\end{abstract}
+
+\section{Introduction}
+Multi-UAV communication coverage requires vehicles to move, distribute service across users, and exchange useful information under physical constraints. Transformer and graph encoders can process variable numbers of ground points and neighboring UAVs. However, an expressive encoder is only one part of the controller. The action distribution, its conversion to motion, initialization and evaluation mode all affect the trajectories from which a coverage score is measured.
+
+Chen et al.~\cite{chen2024} address scalable area coverage with a Transformer-based representation, parameter sharing and baseline-assisted pretraining. Their initialization treatment is a substantive part of the method. Our project instead uses PPO from random initialization, without expert trajectories or critic pretraining. This creates a useful setting for diagnosing an engineering adaptation; it is not a numerical reproduction of their full system. Recent communication-aware UAV deployment work further motivates separating entity representations from the communication graph and available information~\cite{uavconnect}.
+
+We first compare two ways to execute a frozen policy on matched scenes. We then test whether changing the action coordinates or the initial actor scale improves coverage after training. Finally, we tighten the communication deadline and distinguish the loss of individual links from the loss of service to a ground point.
+
+The study contributes controlled comparisons with independent untrained policies, uniform physical motion and a service-oriented greedy rule. We report model-level variation alongside episode counts. A numerical analysis of the action adapters and a replay of individual wireless links explain why controller scores can change at fixed weights.
+
+\section{Related Work}
+\paragraph{UAV communication and coverage.} Wireless UAV design couples trajectories, air-to-ground propagation and resource allocation~\cite{zeng2016,wu2018,access2019}. Rotary-wing energy models make speed and hover duration relevant to communication performance~\cite{energy2019}. Deep RL has been widely applied to fair persistent coverage~\cite{liu2018,qi2020}, wireless data harvesting~\cite{bayerlein2021} and broader multi-UAV networking~\cite{baisurvey,uavsurvey2025}. Communication-aware coverage path planning~\cite{mcpp} addresses related physical constraints, but offline area coverage and persistent per-slot service have different objectives. Our study evaluates the latter in a fixed simulation model.
+
+\paragraph{Multi-agent representations and PPO.} Attention~\cite{attention,gat} supplies flexible entity aggregation, and targeted attention messages have been studied for cooperative coordination~\cite{tarmac}. Attention in a centralized critic~\cite{maac} and attention over actor-visible neighbors have different information requirements, just as value-factorization and centralized-critic paradigms such as MADDPG~\cite{maddpg} and QMIX~\cite{qmix} differ from decentralized parameter sharing~\cite{sharing}. PPO~\cite{ppo}, generalized advantage estimation (GAE)~\cite{gae} and multi-agent PPO (MAPPO)~\cite{mappo} motivate our baseline, but its local value head and observations do not make it a full MAPPO implementation. CleanRL~\cite{cleanrl} motivates inspecting action and initialization conventions; our scaling intervention is not its orthogonal initializer.
+
+\paragraph{Reliable RL evaluation and PPO implementation sensitivity.} Henderson et al.~\cite{henderson} document run-to-run variability and hyperparameter sensitivity, while Agarwal et al.~\cite{agarwal} show why few-run aggregate scores require statistical care. Large-scale empirical audits of on-policy actor-critic methods further demonstrate that code-level details---including reward scaling, value-function fitting, action parameterization and final-layer actor initialization---can outweigh algorithmic changes in PPO~\cite{engstrom2020,andrychowicz2021}. We apply these diagnostic concerns to a multi-UAV setting with four seed roles, archived training curves and reused checkpoints, isolating which local empirical statements survive matched controls.
+
+\section{System and Controller}
+\subsection{Persistent coverage task}
+Six UAVs serve 100 fixed points on a $10\times10$ grid in a $1000\,\mathrm m$ square. Reset positions are sampled in the central square of side $200\,\mathrm m$. An episode has 256 slots, each comprising $5\,\mathrm s$ flight and $25\,\mathrm s$ hover/service. Maximum commanded speed is $25\,\mathrm{m/s}$. Horizontal geometric coverage and peer-observation ranges are $250\,\mathrm m$ and $500\,\mathrm m$, respectively. A transition clips positions to the map after movement and records proposed out-of-bounds motion.
+
+Let $s_{ik,t}$ indicate that UAV $i$ successfully serves point $k$ at slot $t$. A point is counted once per slot even if several UAVs serve it: $c_{k,t}=\max_i s_{ik,t}$. Define
+\begin{equation}
+ r_k=\frac{1}{T}\sum_{t=1}^{T}c_{k,t},\quad
+ C=\frac{1}{K}\sum_k r_k,\quad
+ F=\frac{(\sum_k r_k)^2}{K\sum_k r_k^2}.
+\label{eq:metrics}
+\end{equation}
+We use $F=0$ if the denominator is zero. $C$ is ACS, and $F$ is Jain fairness. Both lie in $[0,1]$. The shared training reward at a slot is cumulative ACS times cumulative fairness, minus $0.02$ times the fraction of UAVs proposing an out-of-bounds move. This reward differs from per-slot newly covered area and provides no counterfactual agent credit assignment.
+
+\subsection{Physics and information}
+The implementation uses an altitude-dependent channel gain, interference, Shannon rate and a packet deadline. Its declared configuration has height $200\,\mathrm m$, carrier $20\,\mathrm{MHz}$, bandwidth $20\,\mathrm{MHz}$, transmit power $0.2\,\mathrm W$, noise $10^{-7}\,\mathrm W$, packet size $10^5$ bits and deadline $0.1\,\mathrm s$. These are inherited simulation choices, not a calibrated contemporary cellular deployment. Rotary-wing propulsion and hover energy are charged against an initial $3.6\,\mathrm{MJ}$ per UAV. The released configuration includes every propagation and rotor parameter.
+
+At the 100\,ms training deadline, E3 records no failed geometrically eligible links and no depleted batteries. Spatial behavior therefore accounts for much of the observed variation at this operating point. Section~\ref{sec:comm_deadline} varies the service deadline with frozen controllers. The simulator uses expected line-of-sight and obstructed-link rates. Co-channel interference changes with UAV geometry; propagation parameters and the initial energy budget stay fixed.
+
+Each actor receives a four-dimensional own state (energy fraction, horizontal position divided by map side length, and elapsed-slot fraction). Each globally available point record contains its two normalized coordinates, cumulative service fraction and current successful-UAV count divided by team size. A neighbor record contains relative horizontal coordinates and distance divided by map side length, energy fraction, and a visibility flag requiring range and positive neighbor energy. Consequently, this is not fully local sensing or a limited-bandwidth message protocol. The neighbor ablation removes neighbor fields from policy inputs while preserving movement and service physics; it does not model packet loss.
+
+\subsection{Representations and training}
+The mean baseline linearly embeds own, point and neighbor records into 32 dimensions with ReLU, averages points and visible neighbors separately, and adds the own embedding to each pooled summary. The attention variant uses the same input embedding dimensions and three interactions: own state to points, then to visible neighbors, then back to points. Each attention block has two 16-dimensional heads, bias-free query/key/value and output projections, and layer normalization on a residual query path; each stage is followed by ReLU. The final feature concatenates own state with the second and third stage outputs: $4+32+32=68$ dimensions. Linear actor and value heads act on these features. The encoders differ in depth and parameter count, so this comparison cannot isolate the contribution of attention weights. The reference method uses different dimensions, heads and pretraining~\cite{chen2024}.
+
+All learned groups share parameters among UAVs and use a local value head. PPO uses discount $0.99$, GAE coefficient $0.95$, ratio clipping $0.2$, Adam learning rate $3\times10^{-4}$ and two full-rollout update epochs per episode. Every epoch uses all UAV-step samples, with advantages standardized across these samples. The minimized loss combines the clipped policy surrogate, $0.5$ times mean-squared value error, and $-0.01$ times latent Gaussian entropy; entropy is not computed in physical-action space. Gradient norm is capped at $0.5$. The finite episode's final next value is zero. Each model receives 100 episodes, or 25,600 environment steps, from random initialization without expert data. We evaluate final models without checkpoint selection on final scenes. These choices define the tested short-budget implementation.
+
+\section{Action Interfaces and Diagnostic Design}
+\subsection{Latent sampling and physical actions}
+The policy produces $z\sim\mathcal N(\mu,\operatorname{diag}(\sigma^2))$ and $a=\tanh z$. The two-dimensional log standard deviation is state independent, initialized at $-0.5$ and clamped to $[-3,1]$ before exponentiation. Stochastic evaluation samples $z$; deterministic evaluation executes $a=\tanh\mu$. We call the latter ``latent mean'' execution. It is not the expected physical action.
+
+The polar adapter computes
+\begin{equation}
+ v=\frac{v_{\max}}{2}(a_1+1),\quad \theta=\pi a_2,\quad
+ u=v(\cos\theta,\sin\theta).
+\label{eq:polar}
+\end{equation}
+The Cartesian adapter computes
+\begin{equation}
+ u=\frac{v_{\max}a}{\max(1,\|a\|_2)},
+\label{eq:cart}
+\end{equation}
+then converts velocity to speed and heading for the unchanged environment. PPO likelihoods remain defined on normalized commands, so the deterministic adapter is not inserted into a physical-space probability density. Both adapters respect the speed limit, but change speed and heading distributions together. The coordinate experiment cannot isolate heading alone.
+
+\subsection{A distribution-only check}
+For a symmetric scalar latent heading $Z\sim\mathcal N(0,\sigma^2)$, the polar angle $\Theta=\pi\tanh Z$ has zero sine moment by odd symmetry, while its cosine moment is
+\begin{equation}
+ m_c(\sigma)=\int_{-\infty}^{\infty}\!\cos(\pi\tanh z)
+ \frac{e^{-z^2/(2\sigma^2)}}{\sqrt{2\pi}\sigma}\,dz.
+\label{eq:moment}
+\end{equation}
+It need not vanish. With independent zero-mean speed and heading latents, expected polar speed is $v_{\max}/2$, and expected horizontal velocity is $(v_{\max}m_c/2,0)$. In Cartesian coordinates, sign symmetry gives zero expected velocity; this does not imply a uniform angular density or equal speed distribution.
+
+We evaluate Eq.~\eqref{eq:moment} with 128-node Gauss--Hermite quadrature and simulate $10^6$ independent two-dimensional Gaussian samples per standard-deviation setting, using RNG seed 20261105 and common samples across adapters. For $\sigma=0.2$, quadrature gives $m_c=0.8314$, while the polar Monte Carlo heading resultant is 0.8315 and mean $x$ velocity is $10.3969\,\mathrm{m/s}$. Figure~\ref{fig:distribution} illustrates this adapter effect. These are controlled numerical distribution measurements, not learned-policy or coverage results. They do not identify the cause of any training failure.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{figures/distribution.pdf}
+\caption{Distribution-only numerical diagnostic: zero-mean Gaussian commands followed by squashing and physical adapters. Each point uses $10^6$ common latent samples. Polar symmetry does not imply uniform headings; Cartesian sign symmetry does not match polar speed. No trained policy or coverage environment is used.}
+\label{fig:distribution}
+\end{figure*}
+
+\subsection{Controlled interventions and seed roles}
+We analyze three sequential archived batches (Table~\ref{tab:batches}). E1 tests mean versus attention representations and neighbor ablations, then compares execution modes of frozen checkpoints. E2 trains attention models using polar or Cartesian coordinates. E3 reuses the six E2 baseline models and adds three Cartesian small-head models, multiplying both random actor weights and bias by 0.01 once after construction. Extractor, value head, standard deviation, optimizer and training budget remain unchanged. Only default Cartesian versus small-head Cartesian isolates initialization; polar is context in E3.
+
+The independent training seeds are 42, 142 and 242. Untrained controls use initialization seeds 342, 442 and 542 and receive no updates. Uniform physical controls sample speed uniformly in $[0,25]$ and heading uniformly in $[-\pi,\pi]$. Each greedy UAV independently selects a point of minimum cumulative service fraction, then minimum distance, breaking remaining ties by coordinates. It heads directly to that point at $\min(v_{\max},d/5\,\mathrm s)$, avoiding overshoot; it uses own and global point fields, not neighbors or link predictions. All groups in a batch share scenes and physics. Final scenes are reserved from parameter and checkpoint selection, and vary reset positions on the same grid, not maps, channel distributions or network sizes.
+
+For stochastic execution of each learned model, we average three policy-sampling repeats within each of 20 scenes, then average scenes. Latent-mean execution has one evaluation per scene and no sampling repeats. We report mean and sample SD ($\mathrm{ddof}=1$) across three model scores. Untrained SD is across three initialization models; random-control SD is across three policy seeds; greedy SD is across 20 scenes. These SDs quantify different variation. Sampled versus latent-mean execution pairs the same checkpoint. Architecture and initialization contrasts pair equal training-seed identities; trained versus independent untrained populations are not paired.
+
+\begin{table}[t]
+\centering\small
+\caption{Archived evaluation batches. Each batch has 20 fixed-map reset scenes. E3 reuses E2 baseline checkpoints, so batch counts do not imply independent training repetitions.}
+\label{tab:batches}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Batch & Scene seed range & Policy seeds & Episodes\\\midrule
+E1 & 10010--10029 & 20003--20005 & 1400\\
+E2 & 10030--10049 & 20006--20008 & 920\\
+E3 & 10050--10069 & 20009--20011 & 1340\\\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Results}
+\subsection{Execution changes the frozen controller}
+Table~\ref{tab:e1} and Figure~\ref{fig:execution} show E1. Mean pooling achieves ACS $0.0749\pm0.0243$ with latent-mean execution and $0.3100\pm0.0225$ with sampling. The mean paired increase is 0.2351. Attention similarly changes from $0.0779\pm0.0490$ to $0.2442\pm0.0059$. No weights are updated between execution modes.
+
+The observed mean architecture ordering changes with execution: attention is slightly higher than mean pooling under latent means, but lower under sampling. The small deterministic difference is not evidence of superiority with three seeds and large dispersion. This interaction shows that an architecture comparison needs a stated execution protocol. A larger sampled score alone does not establish that training learned useful cooperation: uniform physical motion reaches ACS 0.6095 in the same batch.
+
+The no-neighbor policies were trained and evaluated with neighbor inputs removed. Under sampled execution, mean pooling decreases from 0.3100 to 0.2854 without neighbors, while attention is nearly unchanged in its aggregate mean (0.2442 versus 0.2439). We do not infer a universal absence of communication value. The global point table, fixed operating point, short budget and limited seed count constrain that statement. Fairness and its variability are reported alongside ACS, including the much more balanced service of the greedy control.
+
+\begin{table}[t]
+\centering\small
+\caption{E1: independently recomputed ACS and fairness. T/U/R/G: trained/untrained/physical random/greedy. M/S: latent mean/sample; --N: no neighbors; Attn.: attention. Mean $\pm$ sample SD uses three training models (T), three initialization models (U), three policy seeds (R), or 20 scenes (G). Repeats and scenes are averaged inside learned models.}
+\label{tab:e1}
+\input{tables/E1}
+\end{table}
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{figures/execution.pdf}
+\caption{E1 architecture and execution interaction. Error bars are sample SD across three independent training models after averaging scenes and policy repeats. Each execution comparison reuses exactly the same frozen checkpoints. These observed means are not population-level architecture rankings.}
+\label{fig:execution}
+\end{figure*}
+
+\subsection{Cartesian coordinates are not a free improvement}
+In E2, sampled attention with polar commands obtains ACS $0.2420\pm0.0048$, compared with $0.2116\pm0.0483$ for Cartesian commands (Table~\ref{tab:e2}). Sampled fairness is $0.3569\pm0.0206$ and $0.3162\pm0.0668$, respectively. Thus the proposed coordinate replacement does not improve the aggregate trained means in this experiment. Two paired training seeds have lower Cartesian ACS and one has higher ACS; the result is not a claim that Cartesian control is generally inferior.
+
+The coordinate change modifies a behavior prior, not merely the names of outputs. Cartesian velocity components can be signed and project onto a speed ball; the polar speed component is shifted to be nonnegative. Matching latent dimensions or constructor seeds does not match these physical distributions. The independent untrained and uniform controls in Table~\ref{tab:e2} prevent treating every behavior difference as learning progress.
+
+\begin{table}[t]
+\centering\small
+\caption{E2: action-coordinate experiment with attention and unchanged physical task. T/U/R/G and SD axes follow Table~\ref{tab:e1}. Coordinates change speed and heading together. All groups use the E2 scene set; numbers are not compared across batches as independent model replications.}
+\label{tab:e2}
+\input{tables/E2}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\caption{E3: final initialization comparison, including all nonlearning controls. T/U/R/G and SD axes follow Table~\ref{tab:e1}. Default and small-head Cartesian differ only in initial actor scaling; polar is contextual. Trained and untrained models are independent populations, not paired before/after measurements.}
+\label{tab:e3}
+\input{tables/E3}
+\end{table}
+
+\subsection{A better untrained prior does not ensure learning}
+E3 evaluates the initialization intervention on its reserved scenes (Table~\ref{tab:e3}, Figure~\ref{fig:initialization}). Sampled default Cartesian ACS is $0.2147\pm0.0492$, while small-head Cartesian is \mbox{$0.2166\pm0.0936$}. Their paired ACS difference is $0.0018\pm0.1156$ across training seeds. Only seed 142 improves; the other two decrease. Fairness changes from $0.3213\pm0.0678$ to $0.3184\pm0.1451$. Figure~\ref{fig:pairs} retains the individual differences.
+
+The independent untrained small-head control achieves ACS $0.6153\pm0.0007$ and fairness $0.9171\pm0.0011$, versus ACS $0.1945\pm0.0264$ and fairness $0.3089\pm0.0111$ for the default untrained Cartesian control. These controls measure the initial behavior induced by the actor scale. We evaluate change within the individual training seeds separately in Section~\ref{sec:paired}.
+
+Uniform physical motion achieves ACS $0.6076\pm0.0071$ and fairness $0.8959\pm0.0033$; the greedy rule trades lower coverage (0.2051) for high fairness (0.9538). The three controls answer different questions. An untrained policy tests the architecture's stochastic prior; uniform physical motion tests the task's spatial baseline; and the greedy rule tests a deliberate service-allocation heuristic. Their success makes it inappropriate to present sampled execution or head scaling as a solved learning problem.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{figures/initialization.pdf}
+\caption{E3 sampled execution. Trained and untrained bars summarize three independent models in different seed populations; error bars are sample SD. Reference lines show random and greedy aggregate means (their variability is in Table~\ref{tab:e3}). The untrained small-head benefit is not retained as a consistent trained-policy gain.}
+\label{fig:initialization}
+\end{figure*}
+
+\begin{figure*}[t]
+\begin{minipage}[t]{0.48\textwidth}
+\centering\includegraphics[width=\linewidth]{figures/paired_seeds.pdf}
+\caption{E3 initialization contrast for every training seed: sampled small-head minus default Cartesian. Only seed 142 improves ACS and fairness. Pairing uses seed identity and the same final scene set.}
+\label{fig:pairs}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\centering\includegraphics[width=\linewidth]{figures/boundary.pdf}
+\caption{E3 per-model sampled ACS versus boundary occupancy. T and U denote trained and independent untrained models. Each point averages scenes and policy repeats. The plot is a descriptive behavioral association, not a causal identification result.}
+\label{fig:boundary}
+\end{minipage}
+\end{figure*}
+
+\subsection{Behavioral diagnostics and limits of attribution}
+Define boundary occupancy as the fraction of post-transition UAV positions lying on the map boundary, over all $NT$ UAV-steps. In E3 sampled evaluation, default trained Cartesian occupancy is 0.6196, trained small-head is 0.5187, and untrained small-head is 0.1367. The untrained small-head policies thus spend less time at the edge of the map. Figure~\ref{fig:boundary} displays model-level ACS and occupancy, preserving independent models rather than plotting every episode as an independent policy.
+
+Boundary occupancy and coverage covary across these runs. The cumulative shared reward, training budget and initial action bias can all alter trajectories. No intervention in this experiment isolates any of those mechanisms.
+
+\input{paired_followup}
+\input{communication}
+\section{Reproducibility and Research Workflow}
+The archived training jobs used Python 3.10.20, NumPy 1.26.4, PyTorch 2.12.1+cu126, Gymnasium 0.29.1 and PyYAML 6.0.2 on a single CPU thread; the paired follow-up replayed initial and final weights on CPU PyTorch 2.7.1.
+
+\paragraph{Access to code and data.} The \codearchive{} (\coderepo) contains the simulator, configurations, archived checkpoints, per-scene CSVs, fixed-trajectory NPZs, figure scripts and workflow records. Without GPU access, running \texttt{tests/test\_analysis.py}, \texttt{src/analysis.py}, \texttt{tools/make\_figures.py} and \texttt{final\_additions/\allowbreak communication/\allowbreak reproduce.py} reproduces Tables~2--4 and~6, the training-dynamics summaries, the communication checks and Figures~1--6 directly from raw records; \texttt{final\_additions/\allowbreak paired/\allowbreak run\_paired.py} replays Table~5 on CPU PyTorch.
+
+\paragraph{Research workflow.} This manuscript was built with ARIS (Auto-Research-In-Sleep, revision \texttt{f76ec8d}) for research planning, literature search, claim auditing, drafting and iterative review. Its \texttt{run\_state.py} and \texttt{reviewer\_route.py} tools tracked stages and review routing; earlier Codex-mirror same-family reviews, citation audits and claim audits are archived under \texttt{provenance/}. An independent fresh-context review pass audited the training-trajectory diagnostics, bibliography provenance and CVPR layout, with full review notes preserved in \texttt{provenance/\allowbreak CROSS\_MODEL\_CVPR\_REVIEW.md}. The author supplied identity, verified code release scope and retains full responsibility for the submission.
+
+\section{Discussion and Conclusion}
+Sampling actions changed frozen-policy coverage more than the mean-versus-attention contrast on this map. Neither Cartesian coordinates nor a smaller output head produced a consistent trained gain across the three seeds. Comparing each small-head policy with its own initialization showed a loss of coverage and fairness after 100 episodes for all three seeds, and the archived training trajectories reveal that high-prior (small-head) and low-prior (default) Cartesian runs move toward each other within 30 episodes and finish in the same 0.20--0.24 final-window mean ACS band alongside a large initial critic value-loss mismatch. Tightening the wireless deadline exposed a different sensitivity: several candidate links can fail before a point loses its last serving UAV, and fixed-trajectory replays locate the deadline regime where overlapping footprints buffer service loss.
+
+These findings depend on the six-UAV geometry, global point observations, 100 training episodes and three independent training seeds. Extending the audit to new map layouts, tighter energy budgets, critic warm-up or return-normalized incremental rewards would directly test whether the observed attractor can be overcome. For the present setting, reporting action execution rules, untrained priors, training-trajectory dynamics and link-level overlap makes multi-UAV coverage results interpretable before attributing gains to encoder complexity.
+\clearpage
+\raggedbottom\balance
+{\small\bibliographystyle{ieeenat_fullname}\bibliography{references}}
+\end{document}

@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "source": "archived server scene records and training logs; recomputed locally",
+  "batches": [
+    {
+      "batch": "E1",
+      "episodes": 1400,
+      "groups": 12,
+      "max_aggregation_absolute_error": 7.979727989493313e-17
+    },
+    {
+      "batch": "E2",
+      "episodes": 920,
+      "groups": 8,
+      "max_aggregation_absolute_error": 6.938893903907228e-17
+    },
+    {
+      "batch": "E3",
+      "episodes": 1340,
+      "groups": 11,
+      "max_aggregation_absolute_error": 1.2782743613604097e-16
+    }
+  ],
+  "total_scene_episodes": 3660,
+  "training_rerun_this_session": false,
+  "numerical_distribution_samples_per_cell": 1000000,
+  "quadrature_nodes": 128
+}

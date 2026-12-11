@@ -1,0 +1,165 @@
+{
+  "cutoff_date": "2026-11-05",
+  "training_seeds": [
+    42,
+    142,
+    242
+  ],
+  "initialization_control_seeds": [
+    342,
+    442,
+    542
+  ],
+  "training_steps_per_model": 25600,
+  "training_episodes_per_model": 100,
+  "checkpoint_selection": "final episode; no final-scene selection",
+  "environment": {
+    "uav_num": 6,
+    "grid_size": 10,
+    "map_size": 1000.0,
+    "max_steps": 256,
+    "max_speed": 25.0,
+    "flight_seconds": 5.0,
+    "cover_range": 250.0,
+    "comm_range": 500.0,
+    "center_fraction": 0.2,
+    "battery_joules": 3600000.0,
+    "physics_config": {
+      "channel": {
+        "height_m": 200.0,
+        "carrier_frequency_hz": 20000000.0,
+        "d0_m": 50.0,
+        "p1_m": 200.0,
+        "transmit_power_w": 0.2,
+        "noise_power_w": 1e-07,
+        "bandwidth_hz": 20000000.0,
+        "packet_bits": 100000.0,
+        "delay_threshold_seconds": 0.1
+      },
+      "energy": {
+        "hover_seconds": 25.0,
+        "control_power_w": 30.0,
+        "rotor": {
+          "profile_power_w": 79.86,
+          "induced_power_w": 88.63,
+          "tip_speed_m_s": 120.0,
+          "induced_velocity_m_s": 4.03,
+          "drag_ratio": 0.6,
+          "air_density_kg_m3": 1.225,
+          "rotor_solidity": 0.05,
+          "disc_area_m2": 0.503
+        }
+      }
+    }
+  },
+  "batches": {
+    "E1": {
+      "scene_seeds": [
+        10010,
+        10011,
+        10012,
+        10013,
+        10014,
+        10015,
+        10016,
+        10017,
+        10018,
+        10019,
+        10020,
+        10021,
+        10022,
+        10023,
+        10024,
+        10025,
+        10026,
+        10027,
+        10028,
+        10029
+      ],
+      "policy_seeds": [
+        20003,
+        20004,
+        20005
+      ],
+      "episodes": 1400
+    },
+    "E2": {
+      "scene_seeds": [
+        10030,
+        10031,
+        10032,
+        10033,
+        10034,
+        10035,
+        10036,
+        10037,
+        10038,
+        10039,
+        10040,
+        10041,
+        10042,
+        10043,
+        10044,
+        10045,
+        10046,
+        10047,
+        10048,
+        10049
+      ],
+      "policy_seeds": [
+        20006,
+        20007,
+        20008
+      ],
+      "episodes": 920,
+      "new_training_models_in_historical_run": 6
+    },
+    "E3": {
+      "scene_seeds": [
+        10050,
+        10051,
+        10052,
+        10053,
+        10054,
+        10055,
+        10056,
+        10057,
+        10058,
+        10059,
+        10060,
+        10061,
+        10062,
+        10063,
+        10064,
+        10065,
+        10066,
+        10067,
+        10068,
+        10069
+      ],
+      "policy_seeds": [
+        20009,
+        20010,
+        20011
+      ],
+      "episodes": 1340,
+      "new_training_models_in_historical_run": 3,
+      "reused_training_models": 6
+    }
+  },
+  "runtime_versions": {
+    "python": "3.10.20",
+    "numpy": "1.26.4",
+    "torch": "2.12.1+cu126",
+    "gymnasium": "0.29.1",
+    "PyYAML": "6.0.2",
+    "torch_cuda_build": "12.6",
+    "torch_num_threads": 1
+  },
+  "this_session_training_rerun": false,
+  "historical_archive_verification": {
+    "E3_coverage_recomputed_from_link_traces": true,
+    "E3_action_adapter_recomputed": true,
+    "E3_matched_scene_resets": true
+  }
+}

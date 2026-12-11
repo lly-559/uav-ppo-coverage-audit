@@ -1,0 +1,11 @@
+{
+  "study": "E3 Cartesian small-head PPO, paired zero-update versus final frozen policy",
+  "training_seeds": [42, 142, 242],
+  "primary_scene_seeds": [10050, 10051, 10052],
+  "full_scene_seeds": [10050, 10051, 10052, 10053, 10054, 10055, 10056, 10057, 10058, 10059, 10060, 10061, 10062, 10063, 10064, 10065, 10066, 10067, 10068, 10069],
+  "policy_seeds": [20009, 20010, 20011],
+  "design": "Declared before running the paired evaluations. The first three archived E3 scenes form the balanced primary subset. The full fixed E3 set is a nested sensitivity analysis, not a second independent experiment.",
+  "initialization": "Reconstruct using the archived training seed and exact training constructor order. Validate tensor-for-tensor against a different archived zero-update small-head model (initialization seed 342); replay the first pre-update training rollout for every actual training seed against E3 training_curves.csv.",
+  "evaluation": "Sampled actions via the original baseline evaluator. Each stage shares scene seeds and policy sampling seeds, with CPU Torch single-thread execution, identical config and 256 slots. Evaluate both stages locally. Check the final result against the historical E3 scene/policy record.",
+  "delta": "100-episode final model minus reconstructed zero-update model. Report the mean over all scene/policy combinations within each model, then mean and sample standard deviation across the three independent training seeds. ACS and Jain fairness are the two endpoints. No parameter updates, checkpoint selection, confidence tests or generalization outside the archived setting."
+}

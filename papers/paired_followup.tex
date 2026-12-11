@@ -1,0 +1,32 @@
+\subsection{Coverage before and after training}
+\label{sec:paired}
+\begin{figure*}[t]
+\centering\includegraphics[width=0.94\textwidth]{figures/training_dynamics.pdf}
+\caption{Archived 100-episode training trajectories across the four primary full-observation training conditions (seeds 42, 142 and 242). Bold curves show the three-seed mean and shaded bands span the min--max range across seeds. Left: default (low prior) and small-head (high prior) Cartesian runs move toward each other within 30 episodes and finish in the same 0.20--0.24 final-window mean ACS band (with wide seed spread for small-head), while polar mean pooling trends upward on average (rising in two of three seeds). Right: small-head Cartesian incurs an episode-1 critic value-loss spike (mean 63.2 versus 0.41 for default Cartesian) during the rapid early coverage decline.}
+\label{fig:training_dynamics}
+\end{figure*}
+
+To measure change within a policy, we reconstructed each small-head model at its original training seed and paired it with the archived checkpoint after 100 episodes. Both endpoints used the same start positions and action-sampling seeds, with each trajectory evolving in closed loop. The first three E3 starts were selected before evaluation. Across these starts and the three action streams, the mean within-seed change (final minus initial, mean $\pm$ sample SD across three models) was $-0.3899\pm0.0962$ for ACS and $-0.5916\pm0.1541$ for Jain fairness.
+
+Extending the check to all 20 E3 starts yielded 180 matched pairs (360 evaluations, including the three-start subset). Each model lost coverage and fairness (Table~\ref{tab:matched}). Mean ACS fell from 0.6142 to 0.2166; the mean paired change was $-0.3977\pm0.0936$. The fairness change was $-0.5972\pm0.1455$. These differences establish the direction of change for this initialization, simulator and budget. They leave open which aspect of training caused the decline.
+
+\begin{table}[t]
+\centering\small
+\caption{Small-head Cartesian policies before and after 100 training episodes. Each entry averages 20 starts and three action streams. The same seed identifies a model at both endpoints.}
+\label{tab:matched}
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}rcccccc@{}}\toprule
+& \multicolumn{3}{c}{ACS} & \multicolumn{3}{c}{Jain fairness}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Seed & Initial & Final & $\Delta$ & Initial & Final & $\Delta$\\\midrule
+42 & 0.6138 & 0.1360 & $-0.4778$ & 0.9152 & 0.1943 & $-0.7209$ \\
+142 & 0.6141 & 0.3193 & $-0.2948$ & 0.9148 & 0.4780 & $-0.4369$ \\
+242 & 0.6148 & 0.1944 & $-0.4204$ & 0.9168 & 0.2829 & $-0.6339$ \\
+\bottomrule\end{tabular}
+\end{table}
+
+As a reconstruction check, the initialization code reproduced all 29 state tensors of an archived seed-342 untrained model. For each training seed, replaying its first rollout matched the archived ACS, fairness and total reward. Across all 180 final-state comparisons, local ACS differed from its archived value by at most $1.5\times10^{-8}$, and Jain fairness matched exactly. The paired evaluations used PyTorch 2.7.1 on CPU.
+
+\paragraph{Training-trajectory dynamics.} To inspect when and how this decline unfolds without launching new training runs, we aggregate the archived 100-episode rollout logs across all three training seeds (Figure~\ref{fig:training_dynamics}). E1 attention and E2 polar runs produced identical deterministic CPU metrics across all 100 episodes, yielding four primary full-observation training conditions (omitting the two no-neighbor ablations). Under small-head Cartesian initialization, rollout ACS starts at $0.6179\pm0.0088$ in episode 1 (episodes 1--10 mean $0.5190\pm0.0438$), drops steeply to $0.2762\pm0.0757$ by episodes 21--30, and finishes at $0.2345\pm0.0949$ in episodes 91--100; every seed declines ($-0.3776$, $-0.1999$, $-0.2760$ from episodes 1--10 to 91--100). Default Cartesian runs move in the opposite direction: starting at $0.1025\pm0.0189$ (episodes 1--10: $0.1134\pm0.0104$), all three seeds improve ($+0.0618$, $+0.0775$, $+0.1252$) to $0.1967\pm0.1010$ in episodes 21--30 and $0.2016\pm0.0251$ in episodes 91--100. Thus, both opposite Cartesian priors move rapidly toward each other over the first 30 episodes and finish in the same 0.20--0.24 final-window mean ACS band, although small-head trajectories retain wider across-seed variation during episodes 31--100. By contrast, polar mean pooling increases from $0.2362\pm0.0604$ to $0.3011\pm0.0199$ (rising in two of three seeds), whereas polar attention remains nearly flat ($0.2545\pm0.0508$ to $0.2516\pm0.0047$).
+
+The critic loss curves exhibit a pronounced co-occurring mismatch (Figure~\ref{fig:training_dynamics}, right). At episode 1, small-head Cartesian runs incur a mean value loss of $63.22\pm6.02$ (range 56.28--66.93) on episodic returns of $124.4\pm6.1$, over $150\times$ higher than default Cartesian ($0.41\pm0.51$ on return $6.0\pm6.5$) and nearly $9\times$ higher than polar attention ($7.18\pm7.17$). Because the randomly initialized local critic initially predicts near-zero values against large unnormalized cumulative returns, early advantage estimates are noisy during the same 20--30 episode window in which coverage collapses. Consistent with large-scale PPO studies~\cite{engstrom2020,andrychowicz2021}, this observed trajectory signature motivates critic warm-up, return normalization, or baseline-assisted pretraining~\cite{chen2024}, though isolating a single root cause requires dedicated ablation beyond the archived runs.

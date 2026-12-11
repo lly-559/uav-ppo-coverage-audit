@@ -1,0 +1,28 @@
+# Teaching starter. These are configuration choices, not claimed paper results.
+seed: 42
+
+env:
+  uav_num: 6
+  grid_size: 10
+  map_size: 1000.0
+  max_steps: 256
+  max_speed: 25.0
+  flight_seconds: 5.0
+  cover_range: 250.0
+  comm_range: 500.0
+  center_fraction: 0.2
+  battery_joules: 3600000.0
+
+model:
+  emb_dim: 32
+
+agent:
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_eps: 0.2
+  learning_rate: 0.0003
+  update_epochs: 2
+
+train:
+  episodes: 100
+  checkpoint: runs/starter.pt

@@ -1,0 +1,1 @@
+Training source snapshot from the existing UAV coursework project, copied from the archived server-input package. This is a local course distribution; no new public license or authorship is asserted. The original batch-runner scripts retain server-specific path guards. Use portable train/evaluate CLIs documented in the top-level README.

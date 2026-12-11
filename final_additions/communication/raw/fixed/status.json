@@ -1,0 +1,7 @@
+{
+  "phase": "complete",
+  "completed_baseline_rollouts": 24,
+  "linked_threshold_rows": 120,
+  "elapsed_seconds": 4.461657239007764,
+  "new_training_steps": 0
+}
